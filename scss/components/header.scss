@@ -1,0 +1,77 @@
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 11;
+  color: $white;
+  padding-top: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255,255,255,.4);
+  &__inner{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .menu{
+    gap: 50px;
+  }
+  @media(max-width: $xxl){
+    .menu{
+      gap: 30px;
+    }
+
+  }
+  @media(max-width: 1300px){
+    .menu{
+      gap: 10px;
+    }
+  }
+  @media(max-width: $xl){
+    &__inner{
+      justify-content: flex-start;
+    }
+    .mob-menu{
+      display: none;
+    }
+    &.opened{
+        .mob-menu{
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100vw;
+          background-color: #181b1d;
+          padding: 20px;
+          display: block;
+        }
+        .menu{
+          display: flex;
+          flex-direction: column;
+          padding: 20px 0;
+          gap: 10px;
+      }
+    }
+    .links{
+      margin-inline: auto;
+    }
+  }
+  @media(max-width: $m){
+    background-color: $black;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    .logo{
+      padding-right: 0;
+      &::after{
+        display: none;
+      }
+    }
+    &__logo{
+      img{
+        height: 40px;
+      }
+    }
+  }
+  @media(max-width: $s){
+
+  }
+}

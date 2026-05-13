@@ -1,0 +1,17 @@
+.links{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  a{
+    transition: .3s all;
+    &:hover,
+    &:active{
+      opacity: .6;
+    }
+  }
+}
+.link{
+  @include fz18();
+  white-space: nowrap;
+}

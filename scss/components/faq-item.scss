@@ -1,0 +1,51 @@
+.faq-item{
+  &__top{
+    display: flex;
+    align-self: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 17px 0;
+    cursor: pointer;
+    svg{
+      transition: .3s all;
+      flex-shrink: 0;
+    }
+  }
+  &__title{
+    font-family: 'Zapus Sans';
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 100%;
+    letter-spacing: .88px;
+    text-transform: lowercase;
+  }
+  &__answer{
+    border-top: 1px solid rgba(255,255,255,0.4);
+    padding-top: 12px;
+    padding-bottom: 12px;
+    @include fz16();
+    letter-spacing: .16px;
+  }
+  &.opened{
+    .faq-item__top{
+      svg {
+        transform: rotate(90deg);
+        path{
+          fill:white;
+          fill-opacity: 0.5;
+        }
+      }
+    }
+  }
+  @media(max-width: $m){
+    &__top{
+      padding: 8px 0;
+    }
+    &__title{
+      font-size: 20px;
+    }
+    &__answer{
+      font-size: 14px;
+    }
+  }
+}

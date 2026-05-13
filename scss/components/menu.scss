@@ -1,0 +1,19 @@
+.menu{
+  display: flex;
+  justify-content: space-between;
+  &__link{
+    @include fz16();
+    white-space: nowrap;
+    text-transform: uppercase;
+    display: inline-block;
+    &:hover,
+    &:active{
+      opacity: .6;
+    }
+  }
+
+  @media(max-width: $xxl){
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}

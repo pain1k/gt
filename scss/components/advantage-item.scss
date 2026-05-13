@@ -1,0 +1,21 @@
+.advantage-item{
+  width: 100%;
+  padding: 32px 32px 18px;
+  background-color: #262626;
+  &__title{
+    @include fz36();
+  }
+  &__desc{
+    margin-top: 20px;
+    @include fz16();
+  }
+  @media(max-width: $xl){
+    padding: 20px;
+  }
+  @media(max-width: $m){
+    padding: 16px;
+    &__desc{
+      margin-top: 10px;
+    }
+  }
+}

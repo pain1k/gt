@@ -1,0 +1,39 @@
+.hero{
+  min-height: 860px;
+  padding-top: 242px;
+  padding-bottom: 128px;
+  &__desc{
+    max-width: 1137px;
+    @include fz16();
+    margin-top: 30px;
+  }
+  &__title{
+    margin-top: 110px;
+    @include h1();
+    max-width: 1251px;
+    span{
+      color: $yellow;
+    }
+  }
+  @media(max-width: $xl){
+    min-height: unset;
+    padding-top: 180px;
+    padding-bottom: 50px;
+    &__title{
+      margin-top: 0;
+    }
+  }
+  @media(max-width: $l) {
+    &__title{
+      font-size: 62px;
+      line-height: 62px;
+    }
+  }
+  @media(max-width: $m){
+    padding-top: 110px;
+    &__title{
+      font-size: 37px;
+      line-height: 37px;
+    }
+  }
+}

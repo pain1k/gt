@@ -1,0 +1,199 @@
+@font-face{
+  font-family:"Inter";
+  src: url('../fonts/Inter/Inter-Regular.eot');
+  src: url('../fonts/Inter/Inter-Regular.eot?#iefix') format('embedded-opentype'),
+  url('../fonts/Inter/Inter-Regular.woff2') format('woff2'),
+  url('../fonts/Inter/Inter-Regular.woff') format('woff'),
+  url('../fonts/Inter/Inter-Regular.ttf') format('truetype');
+  font-style:normal;
+  font-weight: 400;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Inter";
+  src: url('../fonts/Inter/Inter-Medium.eot');
+  src: url('../fonts/Inter/Inter-Medium.eot?#iefix') format('embedded-opentype'),
+  url('../fonts/Inter/Inter-Medium.woff2') format('woff2'),
+  url('../fonts/Inter/Inter-Medium.woff') format('woff'),
+  url('../fonts/Inter/Inter-Medium.ttf') format('truetype');
+  font-style:normal;
+  font-weight: 500;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Zapus Sans";
+  src: url('../fonts/ZapusSans/ZapusSans-SemiBold.eot');
+  src: url('../fonts/ZapusSans/ZapusSans-SemiBold.eot?#iefix') format('embedded-opentype'),
+  url('../fonts/ZapusSans/ZapusSans-SemiBold.woff2') format('woff2'),
+  url('../fonts/ZapusSans/ZapusSans-SemiBold.woff') format('woff'),
+  url('../fonts/ZapusSans/ZapusSans-SemiBold.ttf') format('truetype');
+  font-style:normal;
+  font-weight: 600;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Zapus Sans";
+  src: url('../fonts/ZapusSans/ZapusSans-Medium.eot');
+  src: url('../fonts/ZapusSans/ZapusSans-Medium.eot?#iefix') format('embedded-opentype'),
+  url('../fonts/ZapusSans/ZapusSans-Medium.woff2') format('woff2'),
+  url('../fonts/ZapusSans/ZapusSans-Medium.woff') format('woff'),
+  url('../fonts/ZapusSans/ZapusSans-Medium.ttf') format('truetype');
+  font-style:normal;
+  font-weight: 500;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Zapus Sans";
+  src: url('../fonts/ZapusSans/ZapusSans-Regular.eot');
+  src: url('../fonts/ZapusSans/ZapusSans-Regular.eot?#iefix') format('embedded-opentype'),
+  url('../fonts/ZapusSans/ZapusSans-Regular.woff2') format('woff2'),
+  url('../fonts/ZapusSans/ZapusSans-Regular.woff') format('woff'),
+  url('../fonts/ZapusSans/ZapusSans-Regular.ttf') format('truetype');
+  font-style:normal;
+  font-weight: 400;
+  font-display:swap;
+}
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: $fontSecond;
+  background-color: $black;
+  color: $white;
+  font-size: 18px;
+  line-height: 150%;
+  font-weight: 400;
+}
+
+.container {
+  width: 100%;
+  max-width: 1760px;
+  padding: 0 20px;
+  margin: 0 auto;
+  @media(max-width: $m){
+    padding: 0 10px;
+  }
+}
+
+
+section{
+  &:not(:first-of-type){
+    padding-top: 100px;
+    padding-bottom: 100px;
+    @media(max-width: $m){
+      padding-top: 44px;
+      padding-bottom: 44px;
+    }
+  }
+}
+
+.section-name{
+  color: $yellow;
+  @include fz24();
+  flex-shrink: 0;
+}
+.desc-block{
+  margin-left: auto;
+  margin-bottom: 40px;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  p{
+    max-width: 350px;
+    @include fz16();
+  }
+  @media(max-width: $xxl){
+    max-width: 100%;
+  }
+  @media(max-width: $m){
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+
+  }
+}
+.h2{
+  @include h2();
+}
+.hidden-mob{
+  display: flex !important;
+  @media(max-width: $s){
+    display: none !important;
+  }
+}
+.visible-mob{
+  display: none !important;
+  @media(max-width: $s){
+    display: flex !important;
+  }
+}
+.wrapper{
+  display: flex;
+  gap: 10px;
+  @media(max-width: $xxl){
+    flex-wrap: wrap;
+  }
+  @media(max-width: $m){
+    flex-direction: column;
+  }
+}
+.no-scroll{
+  overflow: hidden;
+}
+.hidden{
+  opacity: 0;
+}
+.btn-up{
+  cursor: pointer;
+  display: block;
+  width: 80px;
+  height: 80px;
+  border: 2px solid #E39007;
+  background-color: rgba(0, 0, 0, .4);
+  position: fixed;
+  z-index: 5;
+  right: 100px;
+  bottom: 100px;
+  transition: 0.3s all;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28.7208 14.9341L27.0655 16.5815L21.1407 10.6284L21.1183 34.0122L18.7852 34.0103L18.8077 10.6929L12.9239 16.5474L11.2794 14.894L20.0216 6.19385L28.7208 14.9341Z' fill='white'/%3E%3C/svg%3E");
+  &:hover,
+  &:active{
+    background-color: $yellow;
+  }
+  @media(max-width: $m){
+    right: 20px;
+    bottom: 20px;
+    width: 40px;
+    height: 40px;
+    background-size: 75%;
+  }
+}
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 39px;
+  font-family: $fontMain;
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 130%;
+  letter-spacing: 0px;
+  color: $white;
+  transition: .3s all;
+  background-color: $yellow;
+  border: 1px solid $yellow;
+  &:hover,
+  &:active{
+    background-color: rgba(0, 0, 0, .4);
+  }
+  @media(max-width: $m){
+    padding: 11px 19px;
+    font-size: 25px;
+    line-height: 25px;
+  }
+}

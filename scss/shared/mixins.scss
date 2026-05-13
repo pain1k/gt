@@ -1,0 +1,77 @@
+@mixin h1{
+  font-family: $fontMain;
+  font-weight: 500;
+  font-size: 70px;
+  line-height: 77px;
+  letter-spacing: 0px;
+}
+@mixin h2{
+  font-family: $fontMain;
+  font-weight: 500;
+  font-size: 54px;
+  line-height: 70.2px;
+  letter-spacing: 0px;
+  vertical-align: middle;
+  @media(max-width: $m){
+    font-size: 32px;
+    line-height: 32px;
+  }
+}
+
+@mixin h3{
+  font-family: $fontMain;
+  font-weight: 600;
+  font-size: 42px;
+  line-height: 54.6px;
+  letter-spacing: 0px;
+  @media(max-width: $m){
+    font-size: 26px;
+    line-height: 32px;
+  }
+}
+
+@mixin fz16{
+  font-family: $fontSecond;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 150%;
+  letter-spacing: 0px;
+  @media(max-width: $m){
+    //font-size: 12px;
+    line-height: 16px;
+  }
+}
+@mixin fz18{
+  font-family: $fontSecond;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0px;
+}
+@mixin fz24{
+  font-family: $fontSecond;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0px;
+}
+
+@mixin fz36{
+  font-family: $fontMain;
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 46.8px;
+  letter-spacing: 0px;
+  @media(max-width: $m){
+    font-size: 20px;
+    line-height: 26px;
+  }
+}
+
+@mixin fz20{
+  font-family: $fontMain;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 28px;
+  letter-spacing: 0px;
+}

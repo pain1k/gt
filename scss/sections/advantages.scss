@@ -1,0 +1,42 @@
+.advantages{
+  .desc-block{
+    p{
+      max-width: 400px;
+    }
+  }
+  &__items{
+    gap: 40px;
+    display: flex;
+    margin-top: 48px;
+  }
+  @media(max-width: 1500px){
+    &__items{
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .advantage-item{
+      max-width: calc(50% - 5px);
+      &__title{
+        br{
+          display: none;
+        }
+      }
+    }
+  }
+  @media(max-width: $l){
+    &__items{
+      margin-top: 20px;
+    }
+    .desc-block{
+      flex-wrap: wrap;
+      p{
+        max-width: 100%;
+      }
+    }
+  }
+  @media(max-width: $m){
+    .advantage-item{
+      max-width: 100%;
+    }
+  }
+}
