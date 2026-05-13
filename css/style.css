@@ -327,7 +327,7 @@ section:not(:first-of-type) {
 }
 @media (max-width: 767px) {
   .desc-block p {
-    line-height: 16px;
+    line-height: 20px;
   }
 }
 @media (max-width: 1400px) {
@@ -468,7 +468,7 @@ section:not(:first-of-type) {
 }
 @media (max-width: 767px) {
   .hero__desc {
-    line-height: 16px;
+    line-height: 20px;
   }
 }
 .hero__desc {
@@ -528,7 +528,7 @@ section:not(:first-of-type) {
 }
 @media (max-width: 767px) {
   .about__info {
-    line-height: 16px;
+    line-height: 20px;
   }
 }
 .about__info p {
@@ -661,7 +661,7 @@ section:not(:first-of-type) {
 }
 @media (max-width: 767px) {
   .service-item__desc {
-    line-height: 16px;
+    line-height: 20px;
   }
 }
 .service-item__desc {
@@ -833,7 +833,7 @@ section:not(:first-of-type) {
 }
 @media (max-width: 767px) {
   .portfolio-slide__image {
-    height: 350px;
+    height: 450px;
   }
   .portfolio-slide__image img {
     filter: grayscale(0);
@@ -973,7 +973,7 @@ section:not(:first-of-type) {
 }
 @media (max-width: 767px) {
   .filter-checkbox span {
-    line-height: 16px;
+    line-height: 20px;
   }
 }
 .filter-checkbox span {
@@ -1261,7 +1261,7 @@ section:not(:first-of-type) {
 }
 @media (max-width: 767px) {
   .footer__link {
-    line-height: 16px;
+    line-height: 20px;
   }
 }
 .footer__link {
@@ -1285,7 +1285,7 @@ section:not(:first-of-type) {
 }
 @media (max-width: 767px) {
   .footer .produced p {
-    line-height: 16px;
+    line-height: 20px;
   }
 }
 @media (max-width: 1400px) {
@@ -1333,7 +1333,7 @@ section:not(:first-of-type) {
 }
 @media (max-width: 767px) {
   .copyright {
-    line-height: 16px;
+    line-height: 20px;
   }
 }
 
@@ -1350,7 +1350,7 @@ section:not(:first-of-type) {
 }
 @media (max-width: 767px) {
   .menu__link {
-    line-height: 16px;
+    line-height: 20px;
   }
 }
 .menu__link {
@@ -1480,7 +1480,7 @@ section:not(:first-of-type) {
 }
 @media (max-width: 767px) {
   .advantage-item__desc {
-    line-height: 16px;
+    line-height: 20px;
   }
 }
 @media (max-width: 1200px) {
@@ -1529,7 +1529,7 @@ section:not(:first-of-type) {
 }
 @media (max-width: 767px) {
   .faq-item__answer {
-    line-height: 16px;
+    line-height: 20px;
   }
 }
 .faq-item__answer {
@@ -1591,6 +1591,15 @@ section:not(:first-of-type) {
 }
 .technology-item__title {
   transition: 0.3s all;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.technology-item__title svg {
+  flex-shrink: 0;
+  display: none;
+  transition: 0.3s all;
 }
 .technology-item__desc {
   border-top: 1px solid rgba(255, 255, 255, 0.4);
@@ -1624,9 +1633,15 @@ section:not(:first-of-type) {
   .technology-item__left {
     max-width: 100%;
   }
-  .technology-item__desc {
-    display: block !important;
-    opacity: 1;
+  .technology-item__title svg {
+    display: block;
+  }
+  .technology-item.active .technology-item__title svg {
+    transform: rotate(90deg);
+  }
+  .technology-item.active .technology-item__title svg path {
+    fill: white;
+    fill-opacity: 0.5;
   }
 }
 

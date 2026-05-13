@@ -34,20 +34,87 @@ $(document).ready(function () {
   })
   $('.services-item__right-top').first().trigger('click');
 
-  $('.technology-item').on('mouseenter', function(){
-    $('.technology-item').removeClass('active');
-    $(this).addClass('active');
-    $(this).find('.technology-item__desc').slideDown(300);
-  })
-  $('.technology-item').on('mouseleave', function(){
-    $(this).removeClass('active');
-  })
+  function initTechnologyItems() {
 
-  $('.faq-item__top').on('click', function(){
-    let parent = $(this).closest('.faq-item');
-    parent.toggleClass('opened');
-    parent.find('.faq-item__answer').slideToggle(300);
-  })
+    $('.technology-item').off('.technology');
+
+    if ($(window).width() < 767) {
+
+      $('.technology-item').on('click.technology', function () {
+
+        let current = $(this);
+
+        if (current.hasClass('active')) {
+          current.removeClass('active');
+          current.find('.technology-item__desc').slideUp(300);
+          return;
+        }
+
+        $('.technology-item').removeClass('active');
+        $('.technology-item__desc').slideUp(300);
+
+        current.addClass('active');
+        current.find('.technology-item__desc').slideDown(300);
+
+      });
+
+    } else {
+
+      $('.technology-item').on('mouseenter.technology', function () {
+        $('.technology-item').removeClass('active');
+        $('.technology-item__desc').stop(true, true).slideUp(300);
+
+        $(this).addClass('active');
+        $(this).find('.technology-item__desc').stop(true, true).slideDown(300);
+      });
+
+      $('.technology-item').on('mouseleave.technology', function () {
+        $(this).removeClass('active');
+        $(this).find('.technology-item__desc').stop(true, true).slideUp(300);
+      });
+
+    }
+  }
+
+  initTechnologyItems();
+
+  $(window).on('resize', function () {
+    initTechnologyItems();
+  });
+
+  function initFaqAccordion() {
+    $('.service-item__list .faq-item__top').off('click.faq');
+
+    if ($(window).width() < 767) {
+
+      $('.service-item__list .faq-item__top').on('click.faq', function () {
+        let parent = $(this).closest('.faq-item');
+        let list = $(this).closest('.service-item__list');
+
+        list.find('.faq-item').not(parent).removeClass('opened');
+        list.find('.faq-item').not(parent).find('.faq-item__answer').slideUp(300);
+
+        parent.toggleClass('opened');
+        parent.find('.faq-item__answer').slideToggle(300);
+      });
+
+    } else {
+
+      $('.service-item__list .faq-item__top').on('click.faq', function () {
+        let parent = $(this).closest('.faq-item');
+
+        parent.toggleClass('opened');
+        parent.find('.faq-item__answer').slideToggle(300);
+      });
+
+    }
+  }
+
+  initFaqAccordion();
+
+  $(window).on('resize', function () {
+    initFaqAccordion();
+  });
 
 
   $('.burger').on('click', function(){
