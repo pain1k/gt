@@ -104,8 +104,20 @@ $(document).ready(function () {
 
     swiper = new Swiper('.mySwiper', {
 
-      slidesPerView: 3,
+      slidesPerView: 1,
       spaceBetween: 0,
+
+      breakpoints: {
+
+        500: {
+          slidesPerView: 2,
+        },
+
+        1025: {
+          slidesPerView: 3,
+        }
+
+      },
 
       observer: true,
       observeParents: true,
@@ -114,35 +126,11 @@ $(document).ready(function () {
       navigation: {
         nextEl: '.portfolio-control--next',
         prevEl: '.portfolio-control--prev',
-      },
-
-      breakpoints: {
-        0: {
-          slidesPerView: 1,
-          spaceBetween: 0,
-        },
-        500 : {
-          slidesPerView: 2,
-          spaceBetween: 0,
-        },
-        1025 : {
-          slidesPerView: 3,
-          spaceBetween: 0,
-        }
       }
+
     });
 
   }
-
-
-  function destroySwiper() {
-    if (swiper) {
-      swiper.destroy(true, true);
-      swiper = null;
-    }
-  }
-
-
   function filterSlides() {
 
     let selected = $('.portfolio-filter input:checked')
@@ -154,6 +142,7 @@ $(document).ready(function () {
 
     let filteredSlides = [];
 
+
     originalSlides.forEach(slideHTML => {
 
       let $slide = $(slideHTML);
@@ -162,10 +151,14 @@ $(document).ready(function () {
 
       let types = typesAttr.trim().split(/\s+/);
 
+
       if (selected.length === 0) {
+
         filteredSlides.push(slideHTML);
+
         return;
       }
+
 
       let match = selected.some(val => types.includes(val));
 
@@ -175,29 +168,29 @@ $(document).ready(function () {
 
     });
 
-    destroySwiper();
 
-    $('.mySwiper .swiper-wrapper').html(filteredSlides.join(''));
+    swiper.removeAllSlides();
 
-    requestAnimationFrame(() => {
+    swiper.appendSlide(filteredSlides);
 
-      initSwiper();
+    swiper.update();
 
-      swiper.update();
+    swiper.slideTo(0, 0);
 
-      swiper.slideTo(0, 0);
-
-    });
   }
 
 
   initSwiper();
 
+
   function updateFilterState() {
 
     let checkedCount = $('.filter-checkbox input:not(.filter-all):checked').length;
 
-    $('.portfolio-filter').toggleClass('checked', checkedCount > 0);
+    $('.portfolio-filter').toggleClass(
+        'checked',
+        checkedCount > 0
+    );
 
   }
 
@@ -214,6 +207,10 @@ $(document).ready(function () {
 
     updateFilterState();
 
+    if ($(window).width() > 768) {
+      filterSlides();
+    }
+
   });
 
 
@@ -227,12 +224,18 @@ $(document).ready(function () {
 
     let checkedItems = items.filter(':checked');
 
+
     allCheckbox.prop(
         'checked',
         items.length === checkedItems.length
     );
 
     updateFilterState();
+
+
+    if ($(window).width() > 768) {
+      filterSlides();
+    }
 
   });
 
@@ -254,11 +257,14 @@ $(document).ready(function () {
 
   });
 
+
   $('.filter-close').on('click', function () {
 
     $('.portfolio-filter').removeClass('opened');
 
   });
+
+
   $('.filter-apply').on('click', function () {
 
     filterSlides();
